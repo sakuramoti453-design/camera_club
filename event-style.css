@@ -1,0 +1,778 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --primary-color: #815132;
+    --accent-color: #813604;
+}
+
+body {
+    font-family: "M PLUS 1p", sans-serif;
+    font-weight: 400;
+
+    background-image: url(./image/renga0.png);
+    background-position: center top;
+    background-repeat: repeat-y;
+    background-size: 1240px auto;
+
+    overflow-x: hidden;
+}
+
+.container {
+    max-width: 1230px;
+    width: 100%;
+    margin: 0 auto;
+}
+
+header {
+    position: fixed;
+    max-width: 1230px;
+    width: 100%;
+    height: 120px;
+    background-color: var(--primary-color);
+    top: 0;
+    left: 0;
+    right: 0;
+    margin: 0 auto;
+
+    z-index: 100;
+}
+
+.header-left {
+    margin-left: 10px;
+    width: 581px;
+    height: 117px;
+
+}
+
+.header-left img {
+    width: 80%;
+    height: 80%;
+    margin-left: 5px;
+}
+
+.header-tensen-box {
+    position: fixed;
+    width: 100%;
+    max-width: 1230px;
+    margin: 0;
+    top: 130px;
+    left: 0;
+    right: 0;
+    margin: 0 auto;
+    z-index: 99;
+}
+
+.header-tensen {
+    width: 100%;
+    display: block;
+}
+
+/*ハンバーガーメニュー(header)*/
+.hamburger {
+    width: 70px;
+    height: 70px;
+    background-color: var(--primary-color);
+    border: 2px solid #fff;
+    border-radius: 10px;
+    position: absolute;
+    top: 30px;
+    right: 15px;
+    z-index: 100;
+    cursor: pointer;
+}
+
+.hamburger span {
+    display: inline-block;
+    position: absolute;
+    background: #fff;
+    width: 45px;
+    height: 2px;
+    left: 10px;
+    border-radius: 10px;
+    transition: all 0.4s;
+}
+
+.hamburger span:nth-of-type(1) {
+    top: 20px;
+}
+
+.hamburger span:nth-of-type(2) {
+    top: 35px;
+}
+
+.hamburger span:nth-of-type(3) {
+    top: 50px;
+}
+
+.navi {
+    position: absolute;
+    top: 0px;
+    width: 25%;
+    height: 100vh;
+    opacity: 0;
+    right: 0;
+    background-color: rgb(75, 59, 7);
+    visibility: hidden;
+    transition: all 0.3s;
+}
+
+.menu {
+    width: 100%;
+    height: 100%;
+    list-style: none;
+    text-align: center;
+    padding-top: 120px;
+    margin: 0;
+}
+
+.menu a {
+    color: rgb(255, 255, 255);
+    text-decoration: none;
+    display: block;
+    width: 100%;
+    padding: 15px 0;
+    font-size: 14px;
+}
+
+.menu a:hover {
+    background-color: rgb(121, 107, 92);
+    transition: background-color 0.3s;
+}
+
+
+/*ハンバーガーメニューがクリックされたとき*/
+.hamburger.active {
+    background-color: transparent;
+    border: none;
+}
+
+.hamburger.active span:nth-of-type(1) {
+    top: 33px;
+    transform: rotate(45deg);
+}
+
+.hamburger.active span:nth-of-type(2) {
+    opacity: 0;
+}
+
+.hamburger.active span:nth-of-type(3) {
+    top: 33px;
+    transform: rotate(-45deg);
+}
+
+.navi.active {
+    opacity: 1;
+    visibility: visible;
+
+}
+
+/*タイトルひし形*/
+
+.title {
+    position: relative;
+    max-width: 1230px;
+    width: 100%;
+    margin: 175px auto 20px;
+    padding: 0 20px;
+    text-align: center;
+
+}
+
+.title img {
+
+    max-width: 400px;
+    width: 100%;
+}
+
+.title h2 {
+    position: absolute;
+
+    top: 43%;
+    left: 50%;
+    transform: translateX(-50%);
+
+    font-size: clamp(20px, 4.5vw, 40px);
+    width: 100%;
+    color: var(--primary-color);
+}
+
+/*イベント*/
+
+.event-container {
+    position: relative;
+    max-width: 1230px;
+    width: 100%;
+    margin: clamp(-200px, -15vw, -70px) auto;
+    text-align: center;
+
+}
+
+.event-container img {
+    width: 100%;
+}
+
+.event-text1 {
+    position: absolute;
+    top: 28%;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 85%;
+    color: var(--primary-color);
+}
+
+.event-text1 p {
+    font-size: clamp(10px, 2vw, 16px);
+}
+
+.event-table {
+    margin: 0 auto;
+    border-collapse: collapse;
+    font-size: clamp(10px, 2vw, 16px);
+}
+
+.event-table td {
+    padding: clamp(1px, 0.5vw, 3px) clamp(2px, 1.5vw, 10px);
+    text-align: left;
+}
+
+.icon-col {
+    text-align: right;
+    padding-right: 5px;
+    width: 30px;
+}
+
+.red-mark {
+    color: red;
+    font-weight: bold;
+}
+
+.past-events td {
+    color: #888;
+}
+
+.event-text1 h2 {
+    padding: clamp(5px, 2vw, 20px);
+    font-size: clamp(16px, 3.5vw, 30px);
+}
+
+.border {
+    position: absolute;
+    width: 55%;
+    height: 2px;
+    background-color: var(--primary-color);
+    margin: 20px auto;
+
+    top: 50%;
+    left: 50%;
+    transform: translateX(-50%);
+
+}
+
+.event-text2 {
+    position: absolute;
+    top: 53%;
+    left: 50%;
+    transform: translateX(-50%);
+
+    font-size: clamp(10px, 2vw, 16px);
+    width: 85%;
+    color: var(--primary-color);
+}
+
+.event-container2 {
+    position: relative;
+    max-width: 800px;
+    width: 100%;
+    margin: clamp(-200px, -20vw, -70px) auto clamp(40px, 10vw, 100px);
+    text-align: center;
+}
+
+.background {
+    position: relative;
+    width: 100%;
+}
+
+.frame {
+    width: 100%;
+    display: block;
+}
+
+.kamerapaper {
+    position: absolute;
+    width: 85%;
+    top: 10%;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 2;
+}
+
+.event-text3 {
+    position: absolute;
+    top: 25%;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 3;
+    color: var(--primary-color);
+    width: 80%;
+}
+
+.event-text3 h2 {
+    font-size: clamp(16px, 4vw, 32px);
+    letter-spacing: clamp(1px, 0.5vw, 3px);
+    margin-bottom: clamp(5px, 2vw, 20px);
+}
+
+.event-text3 p {
+    font-size: clamp(10px, 2vw, 16px);
+    line-height: 1.6;
+}
+
+.event-text3 img {
+    max-width: 200px;
+    width: 100%;
+}
+
+
+/*footer*/
+footer {
+    position: relative;
+}
+
+.footer-links {
+    display: flex;
+    justify-content: center;
+    margin: 0 auto;
+    position: relative;
+}
+
+.footer-link {
+    position: relative;
+    width: 400px;
+    margin-left: -120px;
+
+    transition: transform 0.3s, z-index 0s 0.3s;
+}
+
+.footer-link:hover {
+    transform: translateY(-10px);
+    z-index: 10;
+    transition: transform 0.3s, z-index 0s;
+}
+
+.footer-link:first-child {
+    margin-left: 0;
+}
+
+.footer-link img {
+    position: relative;
+    width: 100%;
+    display: block;
+    z-index: 1;
+}
+
+.footer-link p {
+    position: absolute;
+    top: 35%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-size: 30px;
+    color: var(--primary-color);
+    border-bottom: 2px solid var(--primary-color);
+    z-index: 2;
+}
+
+.footer-home {
+    z-index: 2;
+}
+
+.footer-gallery {
+    z-index: 3;
+}
+
+.footer-event {
+    z-index: 4;
+}
+
+.footer-journal {
+    z-index: 5;
+}
+
+.footer-contact {
+    z-index: 6;
+}
+
+.footer-line {
+    position: absolute;
+
+    max-width: 1230px;
+    width: 100%;
+    margin: 0 auto;
+
+    left: 50%;
+    transform: translateX(-50%);
+    bottom: 160px;
+    top: auto;
+    z-index: 10;
+
+}
+
+.footer-box {
+    background-color: var(--primary-color);
+    color: #fff;
+    height: 200px;
+    width: 100%;
+    margin-top: -150px;
+    padding-top: 50px;
+    padding-left: 100px;
+    position: relative;
+
+    text-align: left;
+    z-index: 11;
+}
+
+.footer-box-left {
+    float: left;
+}
+
+.footer-box-left img {
+    width: 200px;
+}
+
+.footer-box-right {
+    float: left;
+    padding-top: 15px;
+    padding-left: 50px;
+}
+
+.footer-box-right p {
+    padding-bottom: 8px;
+}
+
+.footer-box-right a {
+    color: rgb(73, 191, 238);
+}
+
+
+
+@media screen and (max-width:767px) {
+
+    /* ヘッダー縮小 */
+    header {
+        height: 80px;
+    }
+
+    .header-tensen-box {
+        top: 90px;
+    }
+
+    /* ハンバーガーメニュー縮小 */
+    .hamburger {
+        width: 50px;
+        height: 50px;
+        top: 15px;
+        right: 15px;
+        border-radius: 6px;
+    }
+
+    .hamburger span {
+        width: 30px;
+        left: 8px;
+    }
+
+    .hamburger span:nth-of-type(1) {
+        top: 13px;
+    }
+
+    .hamburger span:nth-of-type(2) {
+        top: 23px;
+    }
+
+    .hamburger span:nth-of-type(3) {
+        top: 33px;
+    }
+
+    .hamburger.active span:nth-of-type(1) {
+        top: 23px;
+    }
+
+    .hamburger.active span:nth-of-type(3) {
+        top: 23px;
+    }
+
+    body {
+        overflow-x: hidden;
+        width: 100%;
+        position: relative;
+    }
+
+
+    /*トップ部分*/
+    .header-left {
+        width: calc(100% - 80px);
+        /* ハンバーガーメニューに被らないよう調整 */
+        height: 80px;
+        display: flex;
+        align-items: center;
+    }
+
+    .header-left img {
+        width: 60%;
+        max-width: 300px;
+        height: auto;
+        max-height: 60px;
+        object-fit: contain;
+        object-position: left center;
+        margin-left: 10px;
+    }
+
+    .title {
+        top: -20px;
+    }
+
+    .title img {
+        width: 60%;
+        max-width: 260px;
+    }
+
+    .title h2 {
+        font-size: clamp(10px, 5vw, 25px);
+    }
+
+    .event-container img {
+        width: 100%;
+        position: relative;
+        left: 0;
+        transform: none;
+    }
+
+    .event-table {
+        line-height: 1.5;
+    }
+
+    .event-table td {
+        padding: 0 2px;
+    }
+
+    .event-text1 h2 {
+        padding: 2px 5px;
+        margin: 0;
+    }
+
+    .border,
+    .event-text2 {
+        display: none;
+    }
+
+    .event-text3 img {
+        display: none;
+    }
+
+    .event-text3 {
+        top: 50%;
+        /* 上から50%の位置に基準を移動 */
+        transform: translate(-50%, -50%);
+        /* 自身の縦横サイズの半分を戻して完全な中央に */
+    }
+
+    .event-text3 h2 {
+        font-size: clamp(14px, 4vw, 24px);
+    }
+
+    .event-text3 p {
+        font-size: clamp(10px, 3.2vw, 16px);
+        line-height: 1.6;
+    }
+
+
+    /* footer */
+    .footer-link {
+        width: 32.25%;
+        margin-left: -9.67%;
+    }
+
+    .footer-link:first-child {
+        margin-left: 0;
+    }
+
+    .footer-link p {
+        font-size: clamp(12px, 3.5vw, 16px);
+        white-space: nowrap;
+    }
+
+    .footer-line {
+        bottom: 14vw;
+        top: auto;
+    }
+
+    .footer-box {
+        margin-top: -12vw;
+        height: auto;
+        padding: 5vw 20px 20px 20px;
+    }
+
+    .footer-box-left {
+        float: none;
+        text-align: left;
+        margin-bottom: 10px;
+    }
+
+    .footer-box-left p {
+        font-size: 12px;
+    }
+
+    .footer-box-right {
+        float: none;
+        padding-top: 15px;
+        padding-left: 0;
+        text-align: left;
+    }
+}
+
+@media screen and (min-width: 768px) and (max-width: 1165px) {
+
+    .header-left {
+        width: calc(100% - 100px);
+        /* ハンバーガーメニューに被らないよう幅を調整 */
+        height: 120px;
+        display: flex;
+        align-items: center;
+    }
+
+    .header-left img {
+        width: 100%;
+        max-width: 460px;
+        height: auto;
+        max-height: 90px;
+        object-fit: contain;
+        object-position: left center;
+        margin-left: 0;
+    }
+
+    .title img {
+        width: 100%;
+        max-width: 320px;
+    }
+
+    .title h2 {
+        font-size: 30px;
+    }
+
+
+    .event-container {
+        width: 1040px;
+        margin-left: 0;
+        margin-right: 0;
+        left: 50%;
+        transform: translateX(-50%);
+    }
+
+    .event-container img {
+        width: 1040px;
+    }
+
+    .event-text1 p {
+        font-size: 15px;
+    }
+
+    .event-table {
+        line-height: 1.5;
+        margin: 2.5% auto;
+        font-size: 15px;
+    }
+
+    .event-table td {
+        padding: 0 2px;
+    }
+
+    .event-text1 h2 {
+        padding: 2px 5px;
+        margin: 0;
+        font-size: 28px;
+    }
+
+    .event-text2 {
+        margin-top: 5px;
+        font-size: 15px;
+    }
+
+    .event-text3 h2 {
+        font-size: 28px;
+    }
+
+    .event-text3 p {
+        font-size: 15px;
+    }
+
+
+    /* footer */
+    .footer-link {
+        width: 32.25%;
+        margin-left: -9.67%;
+    }
+
+    .footer-link:first-child {
+        margin-left: 0;
+    }
+
+    .footer-link p {
+        font-size: clamp(16px, 2.5vw, 30px);
+        white-space: nowrap;
+    }
+
+    .footer-line {
+        bottom: 14vw;
+        top: auto;
+    }
+
+    .footer-box {
+        margin-top: -12vw;
+        height: auto;
+        padding-top: 4vw;
+        padding-bottom: 20px;
+        padding-left: 5vw;
+        overflow: hidden;
+        /* float要素を包み込んで背景を下まで伸ばす */
+    }
+
+    .footer-box-left img {
+        width: clamp(120px, 15vw, 200px);
+    }
+
+    .footer-box-right {
+        padding-top: 10px;
+        padding-left: 3vw;
+    }
+
+}
+
+@media screen and (min-width:1165px) {
+
+    .event-container {
+        width: 1230px;
+        margin-left: 0;
+        margin-right: 0;
+        left: 50%;
+        transform: translateX(-50%);
+    }
+
+    .event-container img {
+        width: 1230px;
+    }
+
+}
+
+/* スマホ横向き時のハンバーガーメニュースクロール対応 */
+@media screen and (max-width: 950px) and (orientation: landscape) {
+    .navi {
+        overflow-y: auto;
+    }
+
+    .menu {
+        height: auto;
+        padding-bottom: 30px;
+    }
+}

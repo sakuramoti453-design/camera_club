@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title>草加カメラクラブ_写真集</title>
+  <link rel="stylesheet" href="gallery-style.css?v=2">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=M+PLUS+1p&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Mr+Dafoe&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@400;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+  <div class="modal" id="imageModal">
+  <span class="modal-close">&times;</span>
+  <img class="modal-img" src="" alt="拡大画像">
+</div>
+
+  <header>
+
+    <div class="container">
+
+      <div class="header-left">
+
+        <img src="./image/title.png" alt="草加カメラクラブ">
+      </div>
+
+      <div class="header-right">
+        <button class="hamburger">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+
+        <nav class="navi">
+          <ul class="menu">
+            <li><a href="index.html">HOME</a></li>
+            <li><a href="index.html#initiative">活動内容</a></li>
+            <li><a href="gallery.html">写真集</a></li>
+            <li><a href="event.html">イベント</a></li>
+            <li><a href="journal.html">活動月誌</a></li>
+            <li><a href="contact.html">お問い合わせ</a></li>
+
+          </ul>
+
+        </nav>
+      </div>
+    </div>
+
+  </header>
+  <div class="header-tensen-box">
+    <img class="header-tensen" src="./image/tensen.png" alt="tensen1">
+  </div>
+
+  <div class="gallery-menu">
+    <div class="title">
+      <img src="./image/frame3.png" alt="ひし形">
+      <h2>写真集</h2>
+    </div>
+
+    <div class="select">
+      <img class="select-bg" src="./image/waku7.png" alt="枠">
+
+
+      <div class="select-button">
+        <button class="select-screen active"></button>
+
+        <button class="select-list">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+
+        <button class="select-tile">
+          <div class="tile1"></div>
+          <div class="tile2"></div>
+          <div class="tile3"></div>
+          <div class="tile4"></div>
+        </button>
+
+      </div>
+    </div>
+  </div>
+
+  <div class="screen active">
+    <div class="screen-img">
+      <img class="screen-waku" src="./image/kamera.png" alt="カメラ枠">
+      <img class="screen-photo" src="" alt="作品写真">
+    </div>
+    <div class="screen-control">
+      <img src="./image/waku7.png" alt="枠">
+      <button class="prev-btn">
+        <img class="left-arrow" src="./image/yajirusi.png" alt="左矢印">
+      </button>
+
+      <ul>
+        <li class="screen-author">作者：山田太郎</li>
+        <li class="screen-title">タイトル：●●●●●●</li>
+      </ul>
+      <button class="next-btn">
+        <img class="right-arrow" src="./image/yajirusi.png" alt="右矢印">
+      </button>
+    </div>
+
+  </div>
+
+  <div class="list">
+  </div>
+
+  <div class="tile">
+  </div>
+
+  <footer>
+    <div class="container">
+      <div class="footer-links">
+        <a href="index.html" class="footer-link footer-home">
+          <img src="./image/frame3.png" alt="ホーム">
+          <p>HOME</p>
+        </a>
+        <a href="gallery.html" class="footer-link footer-gallery">
+          <img src="./image/frame3.png" alt="作品集">
+          <p>作品集</p>
+        </a>
+        <a href="event.html" class="footer-link footer-event">
+          <img src="./image/frame3.png" alt="イベント">
+          <p>イベント</p>
+        </a>
+        <a href="journal.html" class="footer-link footer-journal">
+          <img src="./image/frame3.png" alt="活動月誌">
+          <p>活動月誌</p>
+        </a>
+
+        <img class="footer-line" src="./image/tensen.png" alt="区切り線">
+      </div>
+
+      <div class="footer-box">
+        <div class="footer-box-left">
+          <img src="./image/title.png" alt="ロゴ">
+          <p>草加市を中心に写真＆カメラを<br>愛する仲間が活動中!!</p>
+        </div>
+        <div class="footer-box-right">
+          <p>お問い合わせ</p>
+          <a href="contact.html">入会ご希望・見学・ご質問はこちら</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    /*ハンバーガーメニューの制御*/
+    const ham = document.querySelector('.hamburger');
+    const nav = document.querySelector('.navi');
+
+    ham.addEventListener('click', function () {
+      this.classList.toggle("active");
+      nav.classList.toggle("active");
+    });
+
+    document.querySelectorAll('.menu a').forEach(link => {
+      link.addEventListener('click', () => {
+        ham.classList.remove("active");
+        nav.classList.remove("active");
+      });
+    });
+
+    /*ボタン青枠の制御*/
+    const buttons = document.querySelectorAll(
+  '.select-screen, .select-list, .select-tile'
+  );
+
+buttons.forEach(btn => {
+  btn.addEventListener('click', () => {
+    // 全部からactiveを外す
+    buttons.forEach(b => b.classList.remove('active'));
+
+    // 押したやつだけactive追加
+    btn.classList.add('active');
+  });
+});
+
+/*写真表示法切り替え*/
+
+const screen = document.querySelector('.screen');
+const list = document.querySelector('.list');
+const tile = document.querySelector('.tile');
+
+buttons.forEach(btn => {
+  btn.addEventListener('click', () => {
+
+    // 全ボタンのactive削除
+    buttons.forEach(b => b.classList.remove('active'));
+
+    // 押したボタンだけactive
+    btn.classList.add('active');
+
+    // 表示リセット
+    screen.classList.remove('active');
+    list.classList.remove('active');
+    tile.classList.remove('active');
+
+    // 対応する表示をON
+    if (btn.classList.contains('select-screen')) {
+      screen.classList.add('active');
+    } else if (btn.classList.contains('select-list')) {
+      list.classList.add('active');
+    } else if (btn.classList.contains('select-tile')) {
+      tile.classList.add('active');
+    }
+
+  });
+});
+
+/*矢印と画像・タイトル・作者変更*/
+const galleryData = [
+  {
+    src: "./gallery-img/photo1.jpg",
+    author: "山田太郎",
+    title: "紫美人な花"
+  },
+  {
+    src: "./gallery-img/photo2.jpg",
+    author: "佐藤花子",
+    title: "秋の景色"
+  },
+  {
+    src: "./gallery-img/photo3.jpg",
+    author: "鈴木一郎",
+    title: "しましまぴよぽよ"
+  },
+  {
+    src: "./gallery-img/photo4.jpg",
+    author: "滝沢五郎",
+    title: "春の木漏れ日"
+  },
+  {
+    src: "./gallery-img/photo5.jpg",
+    author: "花山裕子",
+    title: "冬の夏景色"
+  },
+  {
+    src: "./gallery-img/photo6.jpg",
+    author: "菊池佐紀",
+    title: "ファンタジーフラワー"
+  },
+  {
+    src: "./gallery-img/photo7.jpg",
+    author: "秋山一郎",
+    title: "希望の彼岸花"
+  },
+  {
+    src: "./gallery-img/photo8.jpg",
+    author: "佐々木陽太",
+    title: "視線のその彼方"
+  },
+  {
+    src: "./gallery-img/photo9.jpg",
+    author: "鈴木浩一郎",
+    title: "鮮やかなほどおいしい"
+  },
+  {
+    src: "./gallery-img/photo10.jpg",
+    author: "多田小太郎",
+    title: "ガラス細工のイアリング"
+  },
+  {
+    src: "./gallery-img/photo11.jpg",
+    author: "秋山静香",
+    title: "フレッシュな枯れ方"
+  },
+  {
+    src: "./gallery-img/photo12.jpg",
+    author: "梅原達也",
+    title: "秋の足跡をたどって"
+  },
+  {
+    src: "./gallery-img/photo13.jpg",
+    author: "秋田恵一",
+    title: "ブリキのクリスマス支度"
+  },
+  
+];
+// 要素取得
+const photo = document.querySelector('.screen-photo');
+const author = document.querySelector('.screen-author');
+const title = document.querySelector('.screen-title');
+
+const nextBtn = document.querySelector('.next-btn');
+const prevBtn = document.querySelector('.prev-btn');
+
+// 現在位置
+let currentIndex = 0;
+
+// 表示更新
+function updateGallery() {
+  const item = galleryData[currentIndex];
+
+  photo.src = item.src;
+  author.textContent = "作者：" + item.author;
+  title.textContent = "タイトル：" + item.title;
+}
+
+// ▶ 次へ
+nextBtn.addEventListener('click', () => {
+  currentIndex++;
+
+  if (currentIndex >= galleryData.length) {
+    currentIndex = 0;
+  }
+
+  updateGallery();
+
+});
+
+// ◀ 前へ
+prevBtn.addEventListener('click', () => {
+  currentIndex--;
+
+  if (currentIndex < 0) {
+    currentIndex = galleryData.length - 1;
+  }
+
+  updateGallery();
+
+});
+
+// 初期表示
+updateGallery();
+
+//ボタン全部スクロールで光る
+// ===== 光らせたい要素 =====
+const arrows = document.querySelectorAll('.screen-control button img');
+const viewButtons = document.querySelectorAll(
+  '.select-screen, .select-list, .select-tile'
+);
+
+// ===== 光らせる関数 =====
+function flash(el, className) {
+  el.classList.remove(className);
+  void el.offsetWidth; // ←アニメーションリセット
+  el.classList.add(className);
+}
+
+// ===== スクロールで光る =====
+const targets = document.querySelectorAll(
+  '.screen-control, .gallery-menu'
+);
+
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+
+      // 矢印
+      arrows.forEach(el => flash(el, 'flash-img'));
+
+      // 上のボタン
+      viewButtons.forEach(el => flash(el, 'flash-btn'));
+
+    }
+  });
+}, {
+  threshold: 0.3
+});
+
+// 監視スタート
+targets.forEach(target => observer.observe(target));
+
+// ===== モーダル =====
+const modal = document.getElementById('imageModal');
+const modalImg = document.querySelector('.modal-img');
+const closeBtn = document.querySelector('.modal-close');
+
+// ===== モーダル開く共通関数 =====
+function openModal(src) {
+  modal.classList.add('active');
+  modalImg.src = src;
+}
+photo.addEventListener('click', () => {
+  openModal(photo.src);
+});
+
+// 閉じる
+closeBtn.addEventListener('click', () => {
+  modal.classList.remove('active');
+});
+
+// 背景クリックでも閉じる
+modal.addEventListener('click', (e) => {
+  if (e.target === modal) {
+    modal.classList.remove('active');
+  }
+});
+
+// ===== リスト生成 =====
+const listContainer = document.querySelector('.list');
+
+function createList() {
+  listContainer.innerHTML = '';
+
+  galleryData.forEach((item, index) => {
+    const div = document.createElement('div');
+    div.classList.add('list-item');
+
+    div.innerHTML = `
+      <img src="${item.src}">
+      <div class="list-text">
+        <div class="list-title">${item.title}</div>
+        <div class="list-author">作者：${item.author}</div>
+      </div>
+    `;
+    div.addEventListener('click', () => {
+      currentIndex = index;
+       updateGallery();
+
+       openModal(item.src);
+    });
+    
+
+    listContainer.appendChild(div);
+  });
+}
+
+// 初期化
+createList();
+
+// ===== タイル生成 =====
+const tileContainer = document.querySelector('.tile');
+
+function createTile() {
+  tileContainer.innerHTML = '';
+
+  galleryData.forEach((item, index) => {
+    const div = document.createElement('div');
+    div.classList.add('tile-item');
+
+    div.innerHTML = `
+      <img src="${item.src}">
+      <div class="tile-text">
+        <div class="tile-title">${item.title}</div>
+        <div class="tile-author">作者：${item.author}</div>
+      </div>
+    `;
+
+    // クリックでスクリーンに
+    div.addEventListener('click', () => {
+    currentIndex = index;
+    updateGallery();
+
+     openModal(item.src);
+    });
+    tileContainer.appendChild(div);
+  });
+}
+
+// 初期化
+createTile();
+
+// ===== 初期表示（レスポンシブ対応） =====
+function setInitialView() {
+  const w = window.innerWidth;
+
+  if (w <= 1165) {
+    // タブレット + スマホ → タイル
+    screen.classList.remove('active');
+    list.classList.remove('active');
+    tile.classList.add('active');
+
+    buttons.forEach(b => b.classList.remove('active'));
+    document.querySelector('.select-tile').classList.add('active');
+
+  } else {
+    // PC
+    screen.classList.add('active');
+    list.classList.remove('active');
+    tile.classList.remove('active');
+
+    buttons.forEach(b => b.classList.remove('active'));
+    document.querySelector('.select-screen').classList.add('active');
+  }
+}
+
+// 初回
+setInitialView();
+
+// リサイズ対応
+window.addEventListener('resize', setInitialView);
+  </script>
+
+</body>
+
+</html>

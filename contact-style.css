@@ -1,0 +1,754 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --primary-color: #815132;
+    --accent-color: #813604;
+}
+
+body {
+    font-family: "M PLUS 1p", sans-serif;
+    font-weight: 400;
+
+    background-image: url(./image/renga0.png);
+    background-position: center top;
+    background-repeat: repeat-y;
+    background-size: 1240px auto;
+
+    overflow-x: hidden;
+}
+
+.container {
+    max-width: 1230px;
+    width: 100%;
+    margin: 0 auto;
+}
+
+header {
+    position: fixed;
+    max-width: 1230px;
+    width: 100%;
+    height: 120px;
+    background-color: var(--primary-color);
+    top: 0;
+    left: 0;
+    right: 0;
+    margin: 0 auto;
+
+    z-index: 100;
+}
+
+.header-left {
+    margin-left: 10px;
+    width: 581px;
+    height: 117px;
+
+}
+
+.header-left img {
+    width: 80%;
+    height: 80%;
+    margin-left: 5px;
+}
+
+.header-tensen-box {
+    position: fixed;
+    width: 100%;
+    max-width: 1230px;
+    margin: 0;
+    top: 130px;
+    left: 0;
+    right: 0;
+    margin: 0 auto;
+    z-index: 99;
+}
+
+.header-tensen {
+    width: 100%;
+    display: block;
+}
+
+/*ハンバーガーメニュー(header)*/
+.hamburger {
+    width: 70px;
+    height: 70px;
+    background-color: var(--primary-color);
+    border: 2px solid #fff;
+    border-radius: 10px;
+    position: absolute;
+    top: 30px;
+    right: 15px;
+    z-index: 100;
+    cursor: pointer;
+}
+
+.hamburger span {
+    display: inline-block;
+    position: absolute;
+    background: #fff;
+    width: 45px;
+    height: 2px;
+    left: 10px;
+    border-radius: 10px;
+    transition: all 0.4s;
+}
+
+.hamburger span:nth-of-type(1) {
+    top: 20px;
+}
+
+.hamburger span:nth-of-type(2) {
+    top: 35px;
+}
+
+.hamburger span:nth-of-type(3) {
+    top: 50px;
+}
+
+.navi {
+    position: absolute;
+    top: 0px;
+    width: 25%;
+    height: 100vh;
+    opacity: 0;
+    right: 0;
+    background-color: rgb(75, 59, 7);
+    visibility: hidden;
+    transition: all 0.3s;
+}
+
+.menu {
+    width: 100%;
+    height: 100%;
+    list-style: none;
+    text-align: center;
+    padding-top: 120px;
+    margin: 0;
+}
+
+.menu a {
+    color: rgb(255, 255, 255);
+    text-decoration: none;
+    display: block;
+    width: 100%;
+    padding: 15px 0;
+    font-size: 14px;
+}
+
+.menu a:hover {
+    background-color: rgb(121, 107, 92);
+    transition: background-color 0.3s;
+}
+
+
+/*ハンバーガーメニューがクリックされたとき*/
+.hamburger.active {
+    background-color: transparent;
+    border: none;
+}
+
+.hamburger.active span:nth-of-type(1) {
+    top: 33px;
+    transform: rotate(45deg);
+}
+
+.hamburger.active span:nth-of-type(2) {
+    opacity: 0;
+}
+
+.hamburger.active span:nth-of-type(3) {
+    top: 33px;
+    transform: rotate(-45deg);
+}
+
+.navi.active {
+    opacity: 1;
+    visibility: visible;
+
+}
+
+.title {
+    position: relative;
+    max-width: 1230px;
+    width: 100%;
+    margin: 0 auto;
+    padding: 0 20px;
+    margin: 165px auto 10px;
+    text-align: center;
+
+    overflow: hidden;
+}
+
+.title img {
+
+    max-width: 400px;
+    width: 100%;
+}
+
+.title h2 {
+    position: absolute;
+
+    top: 45%;
+    left: 50%;
+    transform: translateX(-50%);
+
+    font-size: 35px;
+    color: var(--primary-color);
+}
+
+/*お問い合わせ*/
+.contact {
+    position: relative;
+    text-align: left;
+    margin-top: -100px;
+    overflow-x: hidden;
+}
+
+.harigami {
+    width: 1500px;
+    position: relative;
+    left: 50%;
+    transform: translateX(-52%);
+}
+
+.contact-text {
+    position: absolute;
+    top: 17%;
+    left: 50%;
+
+    transform: translateX(-52%);
+
+    font-size: 24px;
+    color: var(--primary-color);
+
+    text-align: center;
+    white-space: nowrap;
+}
+
+.contact-text ul {
+
+    width: fit-content;
+
+    margin: 0 auto;
+    padding: 30px;
+
+    text-align: left;
+}
+
+
+
+
+.fillins {
+    width: fit-content;
+    max-width: 80vw;
+    padding: 0 20px;
+    position: absolute;
+    top: 32%;
+    left: 50%;
+    transform: translateX(-52%);
+    text-align: left;
+
+    color: var(--primary-color);
+}
+
+.fillin-text {
+    display: flex;
+    margin-top: 20px;
+    margin-bottom: 10px;
+}
+
+.fillin input,
+.fillin select {
+    display: block;
+    width: 100%;
+    margin-top: 5px;
+    padding: 12px 15px;
+    background-color: rgb(241, 241, 241);
+    border: none;
+    outline: none;
+    border-radius: 10px;
+    font-size: 15px;
+
+}
+
+.fillin textarea {
+    display: block;
+    width: 100%;
+    height: 150px;
+    margin-top: 5px;
+    padding: 12px 15px;
+    background-color: rgb(241, 241, 241);
+    border: none;
+    outline: none;
+    border-radius: 10px;
+    font-size: 15px;
+
+}
+
+.fillin-text p {
+    padding: 0px 5px;
+    font-size: 15px;
+}
+
+.fillin-title {
+    white-space: nowrap;
+}
+
+.fillin-icon {
+    margin-right: 5px;
+    color: #fff;
+    background-color: red;
+    border-radius: 10px;
+    white-space: nowrap;
+}
+
+.fillin-icon-blue {
+    margin-right: 5px;
+    color: #fff;
+    background-color: rgb(0, 225, 255);
+    border-radius: 10px;
+    white-space: nowrap;
+}
+
+.btn {
+    text-align: center;
+}
+
+.btn input {
+    margin-top: 40px;
+    margin-bottom: 15px;
+    width: 300px;
+    height: 50px;
+    font-size: 15px;
+    border: none;
+    border-radius: 10px;
+    color: #ffffff;
+    background-color: var(--primary-color);
+}
+
+.btn input:hover {
+    background-color: var(--accent-color);
+}
+
+
+
+
+/*footer*/
+footer {
+    position: relative;
+}
+
+.footer-links {
+    display: flex;
+    justify-content: center;
+    margin: 0 auto;
+    position: relative;
+}
+
+.footer-link {
+    position: relative;
+    width: 400px;
+    margin-left: -120px;
+
+    transition: transform 0.3s, z-index 0s 0.3s;
+}
+
+.footer-link:hover {
+    transform: translateY(-10px);
+    z-index: 10;
+    transition: transform 0.3s, z-index 0s;
+}
+
+.footer-link:first-child {
+    margin-left: 0;
+}
+
+.footer-link img {
+    position: relative;
+    width: 100%;
+    display: block;
+    z-index: 1;
+}
+
+.footer-link p {
+    position: absolute;
+    top: 35%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-size: 30px;
+    color: var(--primary-color);
+    border-bottom: 2px solid var(--primary-color);
+    z-index: 2;
+}
+
+.footer-home {
+    z-index: 2;
+}
+
+.footer-gallery {
+    z-index: 3;
+}
+
+.footer-event {
+    z-index: 4;
+}
+
+.footer-journal {
+    z-index: 5;
+}
+
+.footer-contact {
+    z-index: 6;
+}
+
+.footer-line {
+    position: absolute;
+
+    max-width: 1230px;
+    width: 100%;
+    margin: 0 auto;
+
+    left: 50%;
+    transform: translateX(-50%);
+    bottom: 160px;
+    top: auto;
+    z-index: 10;
+
+}
+
+.footer-box {
+    background-color: var(--primary-color);
+    color: #fff;
+    height: 200px;
+    width: 100%;
+    margin-top: -150px;
+    padding-top: 50px;
+    padding-left: 100px;
+    position: relative;
+
+    text-align: left;
+    z-index: 11;
+}
+
+.footer-box-left {
+    float: left;
+}
+
+.footer-box-left img {
+    width: 200px;
+}
+
+.footer-box-right {
+    float: left;
+    padding-top: 15px;
+    padding-left: 50px;
+}
+
+.footer-box-right p {
+    padding-bottom: 8px;
+}
+
+.footer-box-right a {
+    color: rgb(73, 191, 238);
+}
+
+
+
+
+@media screen and (max-width:767px) {
+
+    /* ヘッダー縮小 */
+    header {
+        height: 80px;
+    }
+
+    .header-tensen-box {
+        top: 90px;
+    }
+
+    /* ハンバーガーメニュー縮小 */
+    .hamburger {
+        width: 50px;
+        height: 50px;
+        top: 15px;
+        right: 15px;
+        border-radius: 6px;
+    }
+
+    .hamburger span {
+        width: 30px;
+        left: 8px;
+    }
+
+    .hamburger span:nth-of-type(1) {
+        top: 13px;
+    }
+
+    .hamburger span:nth-of-type(2) {
+        top: 23px;
+    }
+
+    .hamburger span:nth-of-type(3) {
+        top: 33px;
+    }
+
+    .hamburger.active span:nth-of-type(1) {
+        top: 23px;
+    }
+
+    .hamburger.active span:nth-of-type(3) {
+        top: 23px;
+    }
+
+    /*トップ部分*/
+    .header-left {
+        width: calc(100% - 80px);
+        /* ハンバーガーメニューに被らないよう調整 */
+        height: 80px;
+        display: flex;
+        align-items: center;
+    }
+
+    .header-left img {
+        width: 60%;
+        max-width: 300px;
+        height: auto;
+        max-height: 60px;
+        object-fit: contain;
+        object-position: left center;
+        margin-left: 10px;
+    }
+
+    .title img {
+        width: 60%;
+        max-width: 260px;
+    }
+
+    .title h2 {
+        font-size: clamp(10px, 5vw, 20px);
+    }
+
+    /* お問い合わせフォーム */
+    .contact {
+        margin-top: 0px;
+        overflow-x: hidden;
+    }
+
+    .harigami {
+        width: 600px;
+        height: 850px;
+        max-width: none;
+    }
+
+
+    .contact-text {
+        font-size: clamp(8px, 3.5vw, 12px);
+        top: 16%;
+    }
+
+    .contact-text ul {
+        padding: 5px;
+    }
+
+    .fillins {
+        top: 29%;
+        max-width: 90vw;
+        padding: 0 10px;
+    }
+
+    .fillin-text {
+        margin-top: 10px;
+        margin-bottom: 5px;
+    }
+
+    .fillin-text p {
+        font-size: 12px;
+    }
+
+    .fillin input,
+    .fillin select,
+    .fillin textarea {
+        font-size: 13px;
+        padding: 8px 10px;
+    }
+
+    .fillin textarea {
+        height: 60px;
+    }
+
+    .btn input {
+        width: 100%;
+        max-width: 250px;
+
+        height: 40px;
+        margin-top: 20px;
+        font-size: 14px;
+    }
+
+    /* footer */
+    .footer-link {
+        width: 32.25%;
+        margin-left: -9.67%;
+    }
+
+    .footer-link:first-child {
+        margin-left: 0;
+    }
+
+    .footer-link p {
+        font-size: clamp(12px, 3.5vw, 16px);
+        white-space: nowrap;
+    }
+
+    .footer-line {
+        bottom: 14vw;
+        top: auto;
+    }
+
+    .footer-box {
+        margin-top: -12vw;
+        height: auto;
+        padding: 5vw 20px 20px 20px;
+    }
+
+    .footer-box-left {
+        float: none;
+        text-align: left;
+        margin-bottom: 10px;
+    }
+
+    .footer-box-left p {
+        font-size: 12px;
+    }
+
+    .footer-box-right {
+        float: none;
+        padding-top: 15px;
+        padding-left: 0;
+        text-align: left;
+    }
+
+}
+
+@media screen and (min-width: 768px) and (max-width: 1165px) {
+
+    .header-left {
+        width: calc(100% - 100px);
+        /* ハンバーガーメニューに被らないよう幅を調整 */
+        height: 120px;
+        display: flex;
+        align-items: center;
+    }
+
+    .header-left img {
+        width: 100%;
+        max-width: 460px;
+        height: auto;
+        max-height: 90px;
+        object-fit: contain;
+        object-position: left center;
+        margin-left: 0;
+    }
+
+    .title img {
+        width: 60%;
+        max-width: 300px;
+    }
+
+    .title h2 {
+        font-size: clamp(10px, 5vw, 28px);
+    }
+
+    .contact {
+        overflow-x: hidden;
+    }
+
+    .harigami {
+        width: 1165px;
+        max-width: none;
+    }
+
+    .contact-text {
+        font-size: 18px;
+    }
+
+    .contact-text ul {
+        font-size: 18px;
+        padding: 8px;
+    }
+
+    .fillins {
+        top: 30%;
+    }
+
+    .fillin-text p {
+        font-size: 15px;
+    }
+
+    .fillin-icon {
+        font-size: 15px;
+    }
+
+    .fillin textarea {
+        height: 70px;
+    }
+
+    /* footer */
+    .footer-link {
+        width: 32.25%;
+        margin-left: -9.67%;
+    }
+
+    .footer-link:first-child {
+        margin-left: 0;
+    }
+
+    .footer-link p {
+        font-size: clamp(16px, 2.5vw, 30px);
+        white-space: nowrap;
+    }
+
+    .footer-line {
+        bottom: 14vw;
+        top: auto;
+    }
+
+    .footer-box {
+        margin-top: -12vw;
+        height: auto;
+        padding-top: 4vw;
+        padding-bottom: 20px;
+        padding-left: 5vw;
+        overflow: hidden;
+        /* float要素を包み込んで背景を下まで伸ばす */
+    }
+
+
+
+    .footer-box-left img {
+        width: clamp(120px, 15vw, 200px);
+    }
+
+    .footer-box-right {
+        padding-top: 10px;
+        padding-left: 3vw;
+    }
+
+}
+
+@media screen and (min-width:1165px) {}
+
+/* スマホ横向き時のハンバーガーメニュースクロール対応 */
+@media screen and (max-width: 950px) and (orientation: landscape) {
+    .navi {
+        overflow-y: auto;
+    }
+
+    .menu {
+        height: auto;
+        padding-bottom: 30px;
+    }
+}
